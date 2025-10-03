@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "/workspaces/gcp_learning/.venv/bin/python",
+  "python.pythonPath": "/workspaces/gcp_learning/.venv/bin/python"
+}

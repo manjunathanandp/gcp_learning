@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.8'
+
+      - name: Install dependencies
+        run: |
+          cd pipelines/python
+          pip install -r requirements.txt
+
+      - name: Run Python tests
+        run: |
+          cd pipelines/python/tests
+          python -m unittest test_main.py
+
+      - name: Set up Java
+        uses: actions/setup-java@v2
+        with:
+          java-version: '11'
+          java-package: 'jdk'
+
+      - name: Build Java project
+        run: |
+          cd pipelines/java
+          mvn clean install
+
+      - name: Run Java tests
+        run: |
+          cd pipelines/java
+          mvn test

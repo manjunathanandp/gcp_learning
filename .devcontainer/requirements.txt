@@ -1,0 +1,5 @@
+apache-beam[gcp]
+numpy           
+pandas
+pytest
+google-cloud-storage

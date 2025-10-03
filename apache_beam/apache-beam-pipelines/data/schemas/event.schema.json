@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "description": "Unique identifier for the event"
+    },
+    "eventType": {
+      "type": "string",
+      "description": "Type of the event"
+    },
+    "eventTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of when the event occurred"
+    },
+    "userId": {
+      "type": "string",
+      "description": "Identifier for the user associated with the event"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Additional metadata related to the event"
+    }
+  },
+  "required": ["eventId", "eventType", "eventTimestamp", "userId"]
+}

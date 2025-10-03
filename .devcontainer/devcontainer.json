@@ -1,0 +1,19 @@
+{
+  "name": "Python Dev Container - gcp_learning",
+  "image": "mypython-c",
+  "remoteUser": "root",
+  "workspaceFolder": "/workspaces/gcp_learning",
+  "containerName": "gcp-learning-container",
+  "settings": {
+    "python.pythonPath": "/workspaces/gcp_learning/.venv/bin/python",
+    "python.defaultInterpreterPath": "/workspaces/gcp_learning/.venv/bin/python"
+  },
+  "postCreateCommand": "python3 -m venv /workspaces/gcp_learning/.venv && /workspaces/gcp_learning/.venv/bin/python -m pip install --upgrade pip && /workspaces/gcp_learning/.venv/bin/python -m pip install -r /workspaces/gcp_learning/apache_beam/apache-beam-pipelines/pipelines/python/requirements.txt",
+  "runArgs": [
+    "--mount", "type=volume,source=gcp_learning_venv,target=/workspaces/gcp_learning/.venv",
+    "--network", "devnet"
+  ],
+  "extensions": [
+    "ms-python.python"
+  ]
+}

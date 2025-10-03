@@ -1,0 +1,23 @@
+environment:
+  name: development
+  description: Development environment configuration for Apache Beam pipelines
+  logging:
+    level: DEBUG
+    format: '[%(asctime)s] %(levelname)s in %(module)s: %(message)s'
+  runner: DataflowRunner
+  project_id: your-gcp-project-id
+  temp_location: gs://your-bucket/temp
+  staging_location: gs://your-bucket/staging
+  region: us-central1
+  worker_machine_type: n1-standard-1
+  autoscaling:
+    enabled: true
+    min_workers: 1
+    max_workers: 5
+  retries: 3
+  timeout: 3600
+  additional_options:
+    --streaming: true
+    --worker_disk_type: pd-standard
+    --worker_disk_size_gb: 50
+    --max_num_workers: 10
